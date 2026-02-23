@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circus Magic 🎪</title>
+  <link rel="stylesheet" href="styles.css">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+<nav id="circus">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+
+
+<header class="hero">
+
+  <div class="countdown-box">
+  <h2>⏳ Next Big Show Starts In:</h2>
+  
+  <div class="countdown">
+    <div><span id="days">00</span><p>Days</p></div>
+    <div><span id="hours">00</span><p>Hours</p></div>
+    <div><span id="minutes">00</span><p>Minutes</p></div>
+    <div><span id="seconds">00</span><p>Seconds</p></div>
+  </div>
+</div>
+
+
+  
+  <div class="hero-overlay"></div>
+
+ 
+  <div class="star star1">★</div>
+  <div class="star star2">★</div>
+  <div class="star star3">★</div>
+
+  <div class="hero-content">
+    <h1 class="title">Welcome to the Grand Circus 🎪</h1>
+    <p class="subtitle">Thrills, Magic & Unforgettable Performances Await!</p>
+
+    <a href="tickets.html" class="btn hero-btn">Book Tickets Now</a>
+  </div>
+    
+  <script>
+  
+  const eventDate = new Date("2025-12-31T20:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    if (diff <= 0) {
+      document.querySelector(".countdown-box h2").innerHTML = "🎉 The Show is LIVE Now!";
+      document.querySelector(".countdown").style.display = "none";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+</script>
+
+
+
+</header>
+
+</body>
+</html>

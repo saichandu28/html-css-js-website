@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Circus Events</title>
+
+<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+<style>
+
+ 
+body{
+  background-image: url("https://wallpapers.com/images/hd/circus-background-p8rp8alqc6g0e70o.jpg");
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:#0f0c29;
+  color:white;
+  
+}
+h1{ text-align:center; color:gold; margin:20px 0; }
+
+.events{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+#circus {
+  background-color: black; 
+  padding: 10px;
+  text-align: center;
+}
+
+#circus a {
+  color: #fff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#circus a:hover {
+  color: #ffd700; 
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Lobster', cursive;
+  font-size: 3em;
+  color: red;
+  margin-top: 40px;
+}
+
+.card{
+  background:#111;
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
+}
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px gold;
+}
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.card-content{ padding:15px; }
+.price{ color:gold; font-weight:bold; }
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  justify-content:center;
+  align-items:center;
+}
+.modal-box{
+  background:white;
+  color:black;
+  width:340px;
+  padding:22px;
+  border-radius:14px;
+}
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:20px;
+}
+input,select,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+}
+button{
+  background:gold;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+
+.modal.show {
+  opacity: 1;
+}
+
+
+.modal-box-alt {
+  width: 420px;
+  max-width: 95%;
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+
+  transform: scale(0.85) translateY(40px);
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+
+
+.modal.show .modal-box-alt {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+
+
+.modal-box-alt {
+  width: 420px;
+  max-width: 95%;
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+}
+
+
+.modal-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+}
+
+.modal-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.6);
+  padding: 6px 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+
+.modal-content-alt {
+  padding: 20px;
+}
+
+.modal-content-alt h2 {
+  color: gold;
+}
+
+.price {
+  color: gold;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.modal-content-alt input,
+.modal-content-alt select,
+.modal-content-alt button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.modal-content-alt button {
+  background: gold;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+  <nav id="circus">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+<div>
+  <h1>🎪 Circus Events</h1>
+</div>
+
+
+<div class="events">
+
+ <div class="card"
+  onclick="openModal(
+    'Acrobatics Sho',
+    450,
+    'High-flying stunts, daring trapeze acts, and breathtaking human pyramids that leave the audience in awe.',
+    'acrobastic.webp'
+  )">
+  <img src="acrobastic.webp">
+  <div class="card-content">
+    <h3>Acrobatics Show</h3>
+  </div>
+</div>
+
+
+<div class="card"
+  onclick="openModal(
+    'Magic Show',
+    450,
+    'Mind-blowing illusions, vanishing acts, and dazzling surprises that will leave the audience spellbound.',
+    'https://bigthonestreviews.com/wp-content/uploads/2025/03/8c1a0fa9-78d9-47e8-baab-5c7b88ac7422.jpg'
+  )">
+  <img src="https://bigthonestreviews.com/wp-content/uploads/2025/03/8c1a0fa9-78d9-47e8-baab-5c7b88ac7422.jpg">
+  <div class="card-content">
+    <h3>Magic Show</h3>
+  </div>
+</div>
+
+
+<div class="card"
+  onclick="openModal(
+    'Jugglers & Fire Performers',
+    340,
+    'Dazzling juggling acts with glowing props and breathtaking fire tricks that light up the night',
+    'https://tse1.mm.bing.net/th/id/OIP.BEwo7DETHOF5SeM3r2QYiAHaJL?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse1.mm.bing.net/th/id/OIP.BEwo7DETHOF5SeM3r2QYiAHaJL?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3>Jugglers & Fire Performers</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    'Clown Comedy Hour',
+    550,
+    'Dazzling juggling acts with glowing props and breathtaking fire tricks that light up the night',
+    'https://images.squarespace-cdn.com/content/v1/64b92836c205f973fee38afe/f6c76d38-ddfc-4187-b46d-ddeee73d5f18/DALL%C2%B7E+2023-11-09+15.45.34+-+Create+a+photorealistic+image+of+a+regular+person+performing+stand-up+comedy+on+stage+at+a+comedy+club.+The+comedian+is+standing+at+the+microphone%2C+te.png'
+  )">
+  <img src="https://images.squarespace-cdn.com/content/v1/64b92836c205f973fee38afe/f6c76d38-ddfc-4187-b46d-ddeee73d5f18/DALL%C2%B7E+2023-11-09+15.45.34+-+Create+a+photorealistic+image+of+a+regular+person+performing+stand-up+comedy+on+stage+at+a+comedy+club.+The+comedian+is+standing+at+the+microphone%2C+te.png">
+  <div class="card-content">
+    <h3>Clown Comedy Hour</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    'Animal Parade',
+    250,
+    'A colorful procession of trained horses, playful dogs, and exotic birds bringing joy to the ring',
+    'https://static01.nyt.com/images/2015/03/06/world/06circus-web/06circus-web-superJumbo.jpg'
+  )">
+  <img src="https://static01.nyt.com/images/2015/03/06/world/06circus-web/06circus-web-superJumbo.jpg">
+  <div class="card-content">
+    <h3>Animal Parade</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    'Daredevil Stunt Night',
+    550,
+    'Heart‑stopping thrills with the Wheel of Death, Globe of Steel bike riders, and the Human Cannonball soaring across the tent.',
+    'https://c8.alamy.com/comp/C34N08/circus-ball-of-death-motorcycle-stunt-team-C34N08.jpg'
+  )">
+  <img src="https://c8.alamy.com/comp/C34N08/circus-ball-of-death-motorcycle-stunt-team-C34N08.jpg">
+  <div class="card-content">
+    <h3>Daredevil Stunt Night</h3>
+   
+  </div>
+</div>
+
+
+<div class="card"
+  onclick="openModal(
+    'High-Wire Walkers',
+    200,
+    'Daring performers balancing on ropes high above the ring, showcasing skill, courage, and breathtaking poise',
+    'https://tse3.mm.bing.net/th/id/OIP.WEHhCvfIhPatPUVsuDrWjAAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse3.mm.bing.net/th/id/OIP.WEHhCvfIhPatPUVsuDrWjAAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3>High-Wire Walkers</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    'Knife Throwing Show',
+    280,
+    'Precision stunts and daring throws that keep the audience on the edge of their seats',
+    'https://tse4.mm.bing.net/th/id/OIP.aijTDnhtepIxIljblikdeAHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse4.mm.bing.net/th/id/OIP.aijTDnhtepIxIljblikdeAHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3>Knife Throwing Show</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    ' Fire Breathing Spectacle ',
+    480,
+    'Precision stunts and daring throws that keep the audience on the edge of their seats',
+    'https://res.cloudinary.com/hnpb47ejt/image/upload/v1687286135/rn8hoqexuiffzvnzrh7p.jpg'
+  )">
+  <img src="https://res.cloudinary.com/hnpb47ejt/image/upload/v1687286135/rn8hoqexuiffzvnzrh7p.jpg">
+  <div class="card-content">
+    <h3>Fire Breathing Spectacle </h3>
+   
+  </div>
+</div>
+
+
+<div class="card"
+  onclick="openModal(
+    ' Bubble & Puppet Kids Special',
+    180,
+    'Precision stunts and daring throws that keep the audience on the edge of their seats',
+    'https://tse4.mm.bing.net/th/id/OIP.az3yfKsstA2mFw9oQ4iF8gHaDX?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse4.mm.bing.net/th/id/OIP.az3yfKsstA2mFw9oQ4iF8gHaDX?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3>Bubble & Puppet Kids Special</h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    ' Laser & Light Show ',
+    380,
+    ' A dazzling fusion of lasers, neon lights, and music that transforms the circus into a glowing wonderland',
+    'https://tse3.mm.bing.net/th/id/OIP.K3yN9amwnkkuOtJm96l-3wHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse3.mm.bing.net/th/id/OIP.K3yN9amwnkkuOtJm96l-3wHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3>Laser & Light Show </h3>
+   
+  </div>
+</div>
+
+<div class="card"
+  onclick="openModal(
+    ' Mime & Comedy Skits',
+    380,
+    'Silent humor, playful gestures, and laugh‑out‑loud routines that charm audiences of all ages',
+    'https://tse2.mm.bing.net/th/id/OIP.B4IdJAvt2m-6D6CCokMrsQHaEr?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3'
+  )">
+  <img src="https://tse2.mm.bing.net/th/id/OIP.B4IdJAvt2m-6D6CCokMrsQHaEr?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3">
+  <div class="card-content">
+    <h3> Mime & Comedy Skits</h3>
+   
+  </div>
+</div>
+
+
+<div class="modal" id="modal">
+  <div class="modal-box-alt">
+
+    
+    <div class="modal-img-wrapper">
+      <img id="modalImage">
+      <span class="close" onclick="closeModal()">✖</span>
+    </div>
+
+    
+    <div class="modal-content-alt">
+
+      
+      <div id="stepInfo">
+        <h2 id="eventName"></h2>
+        <p id="eventDesc"></p>
+        <p class="price">₹<span id="eventPrice"></span></p>
+        <button onclick="showBooking()">Book Now</button>
+      </div>
+<div id="stepBooking" style="display:none;">
+  <label>Date</label>
+  <input type="date" id="date">
+
+  <label>Time</label>
+  <select id="time">
+    <option>10:00 AM</option>
+    <option>1:00 PM</option>
+    <option>4:00 PM</option>
+    <option>7:00 PM</option>
+  </select>
+
+  <label>Ticket Type</label>
+  <select id="ticketType" onchange="updatePrice()">
+    <option value="standard">Standard</option>
+    <option value="premium">Premium</option>
+    <option value="vip">VIP</option>
+  </select>
+
+  <label>Tickets</label>
+<input
+  type="number" id="qty" value="1" min="1" step="1" inputmode="numeric" oninput="updatePrice()">
+
+  <p id="total"></p>
+
+  <button onclick="proceed()">Proceed to Checkout</button>
+</div>
+      
+
+
+
+<script>
+
+const modal = document.getElementById("modal");
+const modalImage = document.getElementById("modalImage");
+const eventName = document.getElementById("eventName");
+const eventDesc = document.getElementById("eventDesc");
+const eventPrice = document.getElementById("eventPrice");
+const stepInfo = document.getElementById("stepInfo");
+const stepBooking = document.getElementById("stepBooking");
+
+const qty = document.getElementById("qty");
+const date = document.getElementById("date");
+const time = document.getElementById("time");
+const total = document.getElementById("total");
+const ticketType = document.getElementById("ticketType");
+
+let basePrice = 0;
+
+function openModal(name, price, desc, img) {
+  modal.style.display = "flex";
+
+  
+  setTimeout(() => {
+    modal.classList.add("show");
+  }, 10);
+
+  eventName.innerText = name;
+  eventDesc.innerText = desc;
+  eventPrice.innerText = price;
+  modalImage.src = img;
+
+  basePrice = price;
+  stepInfo.style.display = "block";
+  stepBooking.style.display = "none";
+  total.innerText = "";
+}
+
+/* CLOSE MODAL */
+function closeModal() {
+  modal.classList.remove("show");
+
+  setTimeout(() => {
+    modal.style.display = "none";
+  }, 350); 
+}
+
+
+
+function showBooking() {
+  stepInfo.style.display = "none";
+  stepBooking.style.display = "block";
+  updatePrice();
+}
+
+
+function updatePrice() {
+  let multiplier = 1;
+
+  if (ticketType.value === "premium") multiplier = 1.5;
+  else if (ticketType.value === "vip") multiplier = 2;
+
+  
+  let quantity = parseInt(qty.value);
+
+  if (isNaN(quantity) || quantity < 1) {
+    quantity = 1;
+    qty.value = 1;
+  }
+
+  total.innerText = "₹" + (basePrice * multiplier * quantity);
+}
+
+
+function proceed() {
+  if (!date.value) {
+    alert("Please select a date");
+    return;
+  }
+
+  const booking = {
+    event: eventName.innerText,
+    date: date.value,
+    time: time.value,
+    ticketType: ticketType.value,
+    quantity: qty.value,
+    total: total.innerText
+  };
+
+  localStorage.setItem("circusBooking", JSON.stringify(booking));
+  window.location.href = "checkout.html";
+}
+</script>
+
+
+</body>
+</html>

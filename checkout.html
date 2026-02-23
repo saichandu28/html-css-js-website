@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+  <nav id="circus">
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="contact.html">Contact Us</a>
+</nav>
+
+<div class="container">
+
+  <h2>Checkout</h2>
+
+  <div id="summary"></div>
+
+  
+  <form id="form">
+
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <input type="text" id="mobile" placeholder="Mobile Number" maxlength="10" required>
+
+    <h3 style="color:gold;">Payment Method</h3>
+
+    <div class="payment-box">
+      <label>
+        <input type="radio" name="payment" value="UPI">
+        UPI (Google Pay / PhonePe)
+      </label>
+
+      <label>
+        <input type="radio" name="payment" value="Card">
+        Debit / Credit Card
+      </label>
+
+      <label>
+        <input type="radio" name="payment" value="Cash">
+        Pay at Counter
+      </label>
+    </div>
+
+    <button type="submit">Pay & Confirm</button>
+
+    <p id="error" style="color:red;"></p>
+  </form>
+
+</div>
+
+<script>
+let booking = JSON.parse(localStorage.getItem("circusBooking"));
+
+if (!booking) {
+  alert("No booking found");
+  window.location.href = "tickets.html";
+}
+
+// Show booking summary
+document.getElementById("summary").innerHTML = `
+  <p><strong>Event:</strong> ${booking.event}</p>
+  <p><strong>Date:</strong> ${booking.date}</p>
+  <p><strong>Time:</strong> ${booking.time}</p>
+  <p><strong>Tickets:</strong> ${booking.quantity}</p>
+  <p><strong>Total:</strong> ₹${booking.total}</p>
+`;
+
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const mobileInput = document.getElementById("mobile");
+const error = document.getElementById("error");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const payment = document.querySelector('input[name="payment"]:checked');
+
+  if (!payment) {
+    error.innerText = "Please select a payment method";
+    return;
+  }
+
+  if (!/^\d{10}$/.test(mobileInput.value)) {
+    error.innerText = "Enter valid 10 digit mobile number";
+    return;
+  }
+
+  booking.name = nameInput.value;
+  booking.mobile = mobileInput.value;
+  booking.paymentMethod = payment.value;
+  booking.paymentStatus =
+    payment.value === "Cash" ? "Pay at Counter" : "Paid";
+
+  localStorage.setItem("circusBooking", JSON.stringify(booking));
+
+  window.location.href = "success.html";
+});
+</script>
+
+</body>
+</html>
